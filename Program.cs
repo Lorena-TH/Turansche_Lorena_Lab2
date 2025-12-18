@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Turansche_Lorena_Lab2.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<Turansche_Lorena_Lab2Context>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Turansche_Lorena_Lab2Context") ?? throw new InvalidOperationException("Connection string 'Turansche_Lorena_Lab2Context' not found.")));
@@ -13,6 +14,7 @@ using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
     DbInitializer.Initialize(services);
+    Turansche_Lorena_Lab2.Data.DbInitializer.Initialize(services);
 }
 
 // Configure the HTTP request pipeline.

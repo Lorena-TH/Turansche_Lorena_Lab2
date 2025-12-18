@@ -22,6 +22,27 @@ namespace Turansche_Lorena_Lab2.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Turansche_Lorena_Lab2.Models.Author", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Authors");
+                });
+
             modelBuilder.Entity("Turansche_Lorena_Lab2.Models.Book", b =>
                 {
                     b.Property<int>("ID")
@@ -31,8 +52,10 @@ namespace Turansche_Lorena_Lab2.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
                     b.Property<string>("Author")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("AuthorID")
+                        .HasColumnType("int");
 
                     b.Property<int?>("GenreID")
                         .HasColumnType("int");
@@ -45,6 +68,8 @@ namespace Turansche_Lorena_Lab2.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("AuthorID");
 
                     b.HasIndex("GenreID");
 
@@ -106,6 +131,9 @@ namespace Turansche_Lorena_Lab2.Migrations
                     b.Property<int?>("CustomerID")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("OrderDate")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("OrderID");
 
                     b.HasIndex("BookID");
@@ -117,9 +145,15 @@ namespace Turansche_Lorena_Lab2.Migrations
 
             modelBuilder.Entity("Turansche_Lorena_Lab2.Models.Book", b =>
                 {
+                    b.HasOne("Turansche_Lorena_Lab2.Models.Author", "Authors")
+                        .WithMany()
+                        .HasForeignKey("AuthorID");
+
                     b.HasOne("Turansche_Lorena_Lab2.Models.Genre", "Genre")
                         .WithMany("Books")
                         .HasForeignKey("GenreID");
+
+                    b.Navigation("Authors");
 
                     b.Navigation("Genre");
                 });

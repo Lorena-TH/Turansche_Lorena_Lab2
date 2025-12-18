@@ -18,5 +18,6 @@ namespace Turansche_Lorena_Lab2.Data
         public DbSet<Turansche_Lorena_Lab2.Models.Genre> Genre { get; set; } = default!;
         public DbSet<Turansche_Lorena_Lab2.Models.Customer> Customer { get; set; } = default!;
         public DbSet<Turansche_Lorena_Lab2.Models.Author> Authors { get; set; } = default!;
+        public DbSet<Turansche_Lorena_Lab2.Models.Order> Order { get; set; } = default!;
     }
 }
