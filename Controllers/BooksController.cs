@@ -90,9 +90,9 @@ namespace Turansche_Lorena_Lab2.Controllers
         // GET: Books/Create
         public IActionResult Create()
         {
+            // Pregătim listele pentru meniurile dropdown
             ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "Name");
-            return View();
-            ViewData["AuthorID"] = new SelectList(_context.Set<Author>(), "AuthorsID", "FirstName", "LastName");
+            ViewData["AuthorID"] = new SelectList(_context.Authors, "ID", "LastName"); // LastName va apărea în listă
             return View();
         }
 
@@ -101,29 +101,22 @@ namespace Turansche_Lorena_Lab2.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Title,Author,Price")] Book book)
+        public async Task<IActionResult> Create([Bind("ID,Title,Price,GenreID,AuthorID")] Book book)
         {
-            try
+            if (ModelState.IsValid)
             {
-
-                if (ModelState.IsValid)
-                {
-                    _context.Add(book);
-                    await _context.SaveChangesAsync();
-                    return RedirectToAction(nameof(Index));
-                }
-            }
-            catch (DbUpdateException)
-            {
-
-                ModelState.AddModelError("", "Unable to save changes. " +
-                "Try again, and if the problem persists ");
+                _context.Add(book);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
 
+            // Dacă validarea eșuează, reîncărcăm listele pentru a nu primi erori în pagină
+            ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "Name", book.GenreID);
+            ViewData["AuthorID"] = new SelectList(_context.Authors, "ID", "LastName", book.AuthorID);
             return View(book);
         }
-        
-        
+
+
 
         // GET: Books/Edit/5
         public async Task<IActionResult> Edit(int? id)

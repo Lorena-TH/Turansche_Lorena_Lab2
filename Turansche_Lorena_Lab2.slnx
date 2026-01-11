@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../GrpcCustomersService/GrpcCustomersService.csproj" Id="00ddc376-369a-4cd5-ba6d-4a6b191ff261" />
   <Project Path="Turansche_Lorena_Lab2.csproj" />
 </Solution>
